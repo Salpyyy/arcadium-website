@@ -1,6 +1,6 @@
 # Arcadium mājaslapa (arcadium.lv)
 
-Statiska 5 lapu mājaslapa Arcadium – arkādes un spēļu kultūras vietai Ventspilī. Tīrs HTML, CSS un JavaScript: nav būvēšanas soļa, servera vai datubāzes.
+Statiska 4 lapu mājaslapa Arcadium – arkādes un spēļu kultūras vietai Ventspilī. Tīrs HTML, CSS un JavaScript: nav būvēšanas soļa, servera vai datubāzes.
 
 Statuss lapā: **"1. posms: pasākumi · zāle top"**.
 
@@ -9,20 +9,21 @@ Statuss lapā: **"1. posms: pasākumi · zāle top"**.
 | Fails | Saturs |
 |---|---|
 | `index.html` | Sākums: virsraksts, nākamā pasākuma bloks, "Ceļš līdz zālei" (LV1–LV4), saites |
-| `pasakumi.html` | Arcadium Retro vakars @ VeA, pieteikšanās forma ar interešu aptauju, pasākumu formāti |
+| `pasakumi.html` | Arcadium Retro vakars (vieta un datums vēl tiks paziņoti), pieteikšanās forma ar interešu aptauju, pasākumu formāti |
 | `piedavajums.html` | Plānotais piedāvājums ar filtru (izklaide, tehnika, pasākumi) |
 | `par-mums.html` | Stāsts, misija/vīzija/vērtības, "kā vari palīdzēt", galerija (vietturi), komanda |
-| `spele.html` | Arcadium Shooter pārlūka spēle |
 | `styles.css` | Visi stili, zīmola krāsas `:root` blokā |
-| `main.js` | Izvēlne, filtrs, cilnes, forma, spēle |
+| `main.js` | Izvēlne, filtrs, cilnes, forma, pikseļu avatāri |
+| `crt.js` | Arkādes ekrāni (canvas "attract mode") sākumlapā un lapu galvenēs |
+| `aero.html`, `aero.css` | Prototips: tehnikas blogs Frutiger Aero / Windows XP stilā. Nav izvēlnē, `noindex` |
 | `assets/` | Logo, fona attēli, favicon |
 
-Galvene, kājene un kontakti atkārtojas visos 5 HTML failos – mainot tos, jāmaina visur.
+Galvene, kājene un kontakti atkārtojas visos 4 HTML failos – mainot tos, jāmaina visur.
 
 ## Zīmols
 
 - Krāsas: akcents `#4ecca3`, fons `#0b1a26` / `#0d1f2d`, teksts `#e8f4f1`, "monētas" dzeltena `#ffcf5a` (tikai akcentiem)
-- Fonti (Google Fonts): Space Mono (virsraksti), Montserrat (teksts), Silkscreen (pikseļu etiķetes)
+- Fonti (Google Fonts): Space Mono (virsraksti), Montserrat (teksts), Oxanium (etiķetes un slīdlenta; atbalsta visus latviešu burtus)
 
 ## Lokāli apskatīt
 
