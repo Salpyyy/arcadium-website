@@ -10,7 +10,7 @@
   --teal:#4ecca3;       /* brand accent */
   --teal-deep:#2f9e7c;
   --coin:#ffcf5a;
-  --border-ui:#4a728e;   /* borders of interactive controls, >=3:1 */       /* insert-coin amber, used sparingly */
+  --border-ui:#4a728e;   /* borders of interactive controls, >=3:1 */
   --font-display:"Space Mono",ui-monospace,"Courier New",monospace;
   --font-body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-pixel:"Oxanium","Space Mono",ui-monospace,monospace;
@@ -145,7 +145,7 @@ legend{font-size:.86rem;font-weight:600;margin-bottom:8px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .err{color:var(--coin);font-size:.85rem;min-height:1.2em}
 .done{display:grid;gap:12px;text-align:left}
-.done h4{font-family:var(--font-display);font-size:var(--step-1);margin:0;color:var(--teal)}
+.done h3{font-family:var(--font-display);font-size:var(--step-1);margin:0;color:var(--teal)}
 /* events */
 .field{display:grid;gap:6px;min-width:0}
 .field-err{margin:0;color:var(--coin);font-size:.84rem;line-height:1.45}
@@ -161,8 +161,8 @@ legend{padding:0}
 .submit-row .btn:disabled{opacity:.7;cursor:progress;transform:none;box-shadow:none}
 .form-hint{margin:0;color:var(--muted);font-size:.84rem}
 .err:empty{display:none}
-.done h4{line-height:1.3}
-.done h4:focus{outline:none}
+.done h3{line-height:1.3}
+.done h3:focus{outline:none}
 /* end events */
 @media (max-width:860px){.signup{grid-template-columns:1fr}}
 
@@ -195,7 +195,7 @@ legend{padding:0}
 .tile p{color:var(--muted);font-size:.92rem;line-height:1.55}
 .tile .kind{font-family:var(--font-pixel);font-size:.66rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
 .tile[hidden]{display:none}
-#piedavajums,#par-mums{padding-top:clamp(36px,5vw,64px)}
+#piedavajums,#par-mums,#pasakums{padding-top:clamp(36px,5vw,64px)}
 @media (max-width:560px){.filters{gap:6px}.filters button{padding:0 12px;font-size:.8rem}.grid{grid-template-columns:1fr;gap:10px}.tile{padding:16px 18px 18px}}
 /* end inner */
 
@@ -230,7 +230,8 @@ legend{padding:0}
 .need p{color:var(--muted);font-size:.9rem;line-height:1.55;grid-column:1}
 .need a{grid-column:2;grid-row:1 / span 2;font-family:var(--font-display);font-size:.84rem;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--border-ui);border-radius:10px;text-decoration:none;transition:border-color .15s,color .15s}
 .need a::after{content:"\2192";margin-left:8px}
-.need a:hover{border-color:var(--teal);color:var(--fg)}
+.need a{color:var(--fg)}
+.need a:hover{border-color:var(--teal);color:var(--teal)}
 #par-mums{padding-bottom:clamp(48px,6vw,80px)}
 @media (max-width:860px){.about-grid{grid-template-columns:1fr}}
 @media (max-width:480px){.need article{grid-template-columns:1fr}.need a{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
@@ -274,7 +275,6 @@ legend{padding:0}
 .page-copy .eyebrow{grid-column:1/-1}
 .page-copy .lead{margin-bottom:.35em}
 @media (max-width:860px){.page-copy{grid-template-columns:1fr;gap:12px}}
-.page-head h1{font-size:var(--step-3)}
 /* inner */
 .page-copy h1{font-size:clamp(2rem,1.5rem + 1.9vw,3rem)}
 /* end inner */
@@ -321,9 +321,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
 .consent input{width:20px;height:20px;flex:none;margin-top:2px}
 a,button,label{touch-action:manipulation}
 .menu-btn{min-height:44px;padding:10px 14px}
-.copyline button{min-height:32px;padding:6px 12px}
+.copyline button{min-height:44px;padding:6px 12px}
 .person .mail{padding-block:4px}
-.foot a{display:inline-flex;align-items:center;min-height:40px;padding-inline:6px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px}
 .nav a.btn{color:var(--ink);font-weight:700}
 .nav a.btn:hover,.nav a.btn.on{color:var(--ink);background:var(--teal);transform:translateY(-2px);box-shadow:0 6px 0 var(--teal-deep)}
 .filters button:not([aria-pressed=true]):hover,.tablist button[aria-selected=false]:hover{color:var(--fg);border-color:var(--teal)}
