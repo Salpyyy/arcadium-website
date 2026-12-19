@@ -60,7 +60,9 @@
   <div class="wrap">
     
     <article class="event-card rv">
-      <div class="event-media" role="img" aria-label="Arkādes automāti tumšā zālē ar krāsainu paklāju">
+      <div class="event-media">
+        <span class="media-photo" role="img" aria-label="Arkādes automāti tumšā zālē"></span>
+        <p class="media-cap">Noskaņas foto. Savas telpas vēl meklējam.</p>
         <div class="ticket"><small>ADMIT ONE</small><strong>DRĪZUMĀ</strong><small>SEKO LĪDZI</small></div>
       </div>
       <div class="event-body">
@@ -93,8 +95,14 @@
         <input type="hidden" name="form-name" value="pieteikums">
         <div id="formFields" style="display:grid;gap:16px">
           <div class="row2">
-            <label class="f" for="fName">Vārds<input type="text" id="fName" name="vards" autocomplete="given-name" required></label>
-            <label class="f" for="fEmail">E-pasts<input type="email" id="fEmail" name="epasts" autocomplete="email" spellcheck="false" required></label>
+            <div class="field">
+              <label class="f" for="fName">Vārds<input type="text" id="fName" name="vards" autocomplete="given-name" required></label>
+              <p class="field-err" id="fNameErr" hidden></p>
+            </div>
+            <div class="field">
+              <label class="f" for="fEmail">E-pasts<input type="email" id="fEmail" name="epasts" autocomplete="email" spellcheck="false" inputmode="email" required></label>
+              <p class="field-err" id="fEmailErr" hidden></p>
+            </div>
           </div>
           <label class="f" for="fWho">Es esmu
             <select id="fWho" name="kas">
@@ -116,14 +124,20 @@
           <label class="f" for="fNote"><span>Ko atnestu vai ko gribētu redzēt? <small class="opt">(nav obligāti)</small></span>
             <textarea id="fNote" name="komentars" placeholder="Piem., man ir PS2 ar 20 spēlēm, varu atnest."></textarea>
           </label>
-          <label class="consent" for="fConsent"><input type="checkbox" id="fConsent" name="piekrisana" required> Piekrītu, ka Arcadium sazinās ar mani par šo pasākumu. Pieteikuma datus glabā mūsu vietnes mitināšanas pakalpojums Netlify, citiem tos nenododam.</label>
+          <div class="field">
+            <label class="consent" for="fConsent"><input type="checkbox" id="fConsent" name="piekrisana" required> Piekrītu, ka Arcadium sazinās ar mani par šo pasākumu. Pieteikuma datus glabā mūsu vietnes mitināšanas pakalpojums Netlify, citiem tos nenododam.</label>
+            <p class="field-err" id="fConsentErr" hidden></p>
+          </div>
           <label class="hp" aria-hidden="true">Neaizpildi šo lauku<input type="text" id="fHp" name="bot-field" tabindex="-1" autocomplete="off"></label>
+          <div class="submit-row">
+            <button class="btn" type="submit">Nosūtīt pieteikumu</button>
+            <p class="form-hint">Datumu un detaļas sūtīsim uz tavu e-pastu.</p>
+          </div>
           <p class="err" id="formErr" role="alert"></p>
-          <button class="btn" type="submit" style="justify-self:start">Pieteikties</button>
         </div>
         <div class="done" id="formDone" hidden>
-          <h4>Paldies, <span id="doneName"></span>! Tavs pieteikums ir saņemts.</h4>
-          <p class="lead">Datumu un detaļas sūtīsim uz <b id="doneMail"></b>. Ja gribi pajautāt kaut ko jau tagad, raksti uz info@arcadium.lv.</p>
+          <h4 tabindex="-1" id="doneTitle">Paldies, <span id="doneName"></span>! Tavs pieteikums ir saņemts.</h4>
+          <p class="lead">Datumu un detaļas sūtīsim uz <b id="doneMail"></b>. Ja gribi pajautāt kaut ko jau tagad, raksti uz <a href="mailto:info@arcadium.lv">info@arcadium.lv</a>.</p>
           <button class="btn ghost" type="button" id="againBtn" style="justify-self:start">Pieteikt vēl kādu</button>
         </div>
       </form>
