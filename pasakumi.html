@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pasākumi | Arcadium</title>
 <meta name="description" content="Arcadium Retro vakars: vietu un datumu paziņosim drīzumā. Piesakies un saki, ko gribi redzēt.">
-<link rel="canonical" href="https://arcadium.lv/pasakumi.html">
+<link rel="canonical" href="https://www.arcadium.lv/pasakumi.html">
 <meta property="og:title" content="Pasākumi | Arcadium">
 <meta property="og:description" content="Arcadium Retro vakars: vietu un datumu paziņosim drīzumā. Piesakies un saki, ko gribi redzēt.">
 <meta property="og:site_name" content="Arcadium">
-<meta property="og:image" content="https://arcadium.lv/assets/hero.jpg">
-<meta property="og:type" content="website"><link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.arcadium.lv/pasakumi.html">
+<meta property="og:image" content="https://www.arcadium.lv/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arcadium: Radām prieku Ventspilī. Arkādes ekrāns ar pikseļu citplanētiešiem.">
+<meta property="og:locale" content="lv_LV">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oxanium:wght@700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
@@ -80,7 +86,8 @@
         <h3>Piesakies un saki, ko gribi redzēt</h3>
         <p class="lead">Pieteikšanās neko nemaksā un ne pie kā nesaista. Tā mums palīdz saprast, cik cilvēkus gaidīt un kas Ventspilij interesē visvairāk. Tavas atbildes ietekmēs, ko ieliksim nākotnes zālē.</p>
       </div>
-      <form class="card rv" id="signupForm" novalidate>
+      <form class="card rv" id="signupForm" name="pieteikums" method="POST" action="/pasakumi.html#pieteikties" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="pieteikums">
         <div id="formFields" style="display:grid;gap:16px">
           <div class="row2">
             <label class="f" for="fName">Vārds<input type="text" id="fName" name="vards" autocomplete="given-name" required></label>
@@ -106,10 +113,10 @@
           <label class="f" for="fNote">Ko atnestu vai ko gribētu redzēt? <span style="font-weight:400;color:var(--muted)">(nav obligāti)</span>
             <textarea id="fNote" name="komentars" placeholder="Piem., man ir PS2 ar 20 spēlēm, varu atnest."></textarea>
           </label>
-          <label class="consent" for="fConsent"><input type="checkbox" id="fConsent" name="piekrisana" required> Piekrītu, ka Arcadium sazinās ar mani par šo pasākumu. Pieteikumus saņemam ar Formspree pakalpojumu, citiem datus nenododam.</label>
-          <label class="hp" aria-hidden="true">Neaizpildi šo lauku<input type="text" id="fHp" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          <label class="consent" for="fConsent"><input type="checkbox" id="fConsent" name="piekrisana" required> Piekrītu, ka Arcadium sazinās ar mani par šo pasākumu. Pieteikumus glabā mūsu mājaslapas hostings Netlify, citiem datus nenododam.</label>
+          <label class="hp" aria-hidden="true">Neaizpildi šo lauku<input type="text" id="fHp" name="bot-field" tabindex="-1" autocomplete="off"></label>
           <p class="err" id="formErr" role="alert"></p>
-          <button class="btn" type="submit" style="justify-self:start">Pieteikties →</button>
+          <button class="btn" type="submit" style="justify-self:start">Pieteikties</button>
         </div>
         <div class="done" id="formDone" hidden>
           <h4>Paldies, <span id="doneName"></span>! Tavs pieteikums ir saņemts.</h4>

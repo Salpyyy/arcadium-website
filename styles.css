@@ -38,7 +38,7 @@ p{margin:0}
 section{padding-block:clamp(64px,9vw,112px)}
 .sec-head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px)}
 .sec-head h2{font-size:var(--step-3)}
-.sec-head h2 em{font-style:normal;color:var(--teal)}
+.sec-head h2 em{font-style:normal}
 :focus-visible{outline:2px solid var(--coin);outline-offset:3px;border-radius:4px}
 
 /* Buttons */
@@ -244,3 +244,10 @@ legend{font-size:.86rem;font-weight:600;margin-bottom:8px}
 /* Switch-on: a bright line stretches across, then the picture opens vertically */
 @keyframes crt-on{0%{transform:scale(.5,.006);filter:brightness(4);opacity:.3}40%{transform:scale(1,.006);filter:brightness(3);opacity:1}100%{transform:none;filter:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.crt canvas{animation:none}}
+/* 404 */
+.lost{padding-block:clamp(72px,12vw,140px)}
+.lost .wrap{display:grid;gap:18px;justify-items:start}
+.lost-code{font-family:var(--font-pixel);font-size:.9rem;letter-spacing:.2em;color:var(--coin)}
+.lost h1{font-family:var(--font-pixel);font-size:clamp(3rem,2rem + 6vw,7rem);letter-spacing:.04em;color:var(--teal);animation:blink 1.2s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.lost h1{animation:none}}

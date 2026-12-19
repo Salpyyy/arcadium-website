@@ -37,34 +37,28 @@
   }));
   function selectText(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
 
-  /* Signup form → Formspree.
-     FORMSPREE_ID is the code after /f/ in the form's endpoint (formspree.io → your form → Integration).
-     Until it is set, the form says sign-up is not open yet instead of pretending to save. */
-  const FORMSPREE_ID='';
-  const FORM_ENDPOINT=FORMSPREE_ID?'https://formspree.io/f/'+FORMSPREE_ID:'';
+  /* Signup form → Netlify Forms.
+     Netlify stores each sign-up (Forms tab of the arcadium-lv site) and e-mails it to info@arcadium.lv. */
   const form=$('#signupForm'), err=$('#formErr');
   if(form){
-  const submitBtn=form.querySelector('button[type=submit]');
+  const submitBtn=form.querySelector('button[type=submit]'), submitText=submitBtn.textContent;
   form.addEventListener('submit',async e=>{
     e.preventDefault(); err.textContent='';
     const name=$('#fName').value.trim(), mail=$('#fEmail').value.trim();
     if(!name){err.textContent='Ieraksti savu vārdu.';$('#fName').focus();return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err.textContent='Pārbaudi e-pasta adresi, piemēram, vards@gmail.com.';$('#fEmail').focus();return}
     if(!$('#fConsent').checked){err.textContent='Atzīmē piekrišanu, lai mēs varētu tev atrakstīt.';return}
-    if(!FORM_ENDPOINT){err.textContent='Pieteikšanās vēl nav atvērta. Pagaidām raksti uz info@arcadium.lv.';return}
-    const data={
-      vards:name, email:mail, kas:$('#fWho').value,
-      intereses:$$('input[name=intereses]:checked').map(i=>i.value).join(', ')||'—',
-      komentars:$('#fNote').value.trim()||'—',
-      piekrisana:'jā',
-      _subject:'Arcadium pieteikums: '+name,
-      _gotcha:$('#fHp').value
-    };
+    const data=new URLSearchParams({
+      'form-name':'pieteikums', 'bot-field':$('#fHp').value,
+      vards:name, epasts:mail, kas:$('#fWho').value,
+      intereses:$$('input[name=intereses]:checked').map(i=>i.value).join(', ')||'nav atzīmēts',
+      komentars:$('#fNote').value.trim(), piekrisana:'jā'
+    });
     submitBtn.disabled=true; submitBtn.textContent='Sūta…';
-    try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw 0}
+    try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()});if(!r.ok)throw 0}
     catch(_){err.textContent='Neizdevās nosūtīt. Pamēģini vēlreiz vai raksti uz info@arcadium.lv.';return}
-    finally{submitBtn.disabled=false; submitBtn.textContent='Pieteikties →'}
-    $('#doneName').textContent=name; $('#doneMail').textContent=mail;
+    finally{submitBtn.disabled=false; submitBtn.textContent=submitText}
+  $('#doneName').textContent=name; $('#doneMail').textContent=mail;
     $('#formFields').hidden=true; $('#formDone').hidden=false;
   });
   $('#againBtn').addEventListener('click',()=>{form.reset();$('#formFields').hidden=false;$('#formDone').hidden=true;$('#fName').focus()});

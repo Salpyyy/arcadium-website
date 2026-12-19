@@ -16,6 +16,8 @@ Statuss lapā: **"1. posms: pasākumi · zāle top"**.
 | `main.js` | Izvēlne, filtrs, cilnes, forma, pikseļu avatāri |
 | `crt.js` | Arkādes ekrāni (canvas "attract mode") sākumlapā un lapu galvenēs |
 | `aero.html`, `aero.css` | Prototips: tehnikas blogs Frutiger Aero / Windows XP stilā. Nav izvēlnē, `noindex` |
+| `404.html` | "Game over" lapa neeksistējošām adresēm |
+| `robots.txt`, `sitemap.xml` | Meklētājiem; `aero.html` izslēgts |
 | `assets/` | Logo, fona attēli, favicon |
 
 Galvene, kājene un kontakti atkārtojas visos 4 HTML failos – mainot tos, jāmaina visur.
@@ -43,7 +45,7 @@ python3 -m http.server 8000
 
 ## Pirms publicēšanas arcadium.lv
 
-1. **Pieteikšanās forma datus nesaglabā.** `main.js` ierakstīt `FORM_ENDPOINT` (Formspree, Google Apps Script vai Netlify Forms).
+1. ~~Pieteikšanās forma~~ **Gatavs:** Netlify Forms (forma `pieteikums`). Pieteikumi redzami Netlify → arcadium-lv → Forms, katrs tiek nosūtīts uz info@arcadium.lv (ImprovMX pārsūta uz Endija un Jāņa e-pastiem).
 2. **Pasākuma datums, telpa un ieeja** (`index.html`, `pasakumi.html`) – pašlaik "drīzumā".
 3. **Foto:** `par-mums.html` galerijā nomainīt vietturus (`<figure class="ph">`) pret īstiem foto ar `alt` tekstu.
 4. Sociālo tīklu saites, kad būs profili.

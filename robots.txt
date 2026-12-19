@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /aero.html
+
+Sitemap: https://www.arcadium.lv/sitemap.xml
