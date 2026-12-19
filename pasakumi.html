@@ -10,19 +10,21 @@
 <meta property="og:description" content="Arcadium Retro vakars: vietu un datumu paziņosim drīzumā. Piesakies un saki, ko gribi redzēt.">
 <meta property="og:site_name" content="Arcadium">
 <meta property="og:type" content="website"><meta property="og:url" content="https://www.arcadium.lv/pasakumi.html">
-<meta property="og:image" content="https://www.arcadium.lv/assets/og.png">
+<meta property="og:image" content="https://www.arcadium.lv/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Arcadium: Radām prieku Ventspilī. Arkādes ekrāns ar pikseļu citplanētiešiem.">
 <meta property="og:locale" content="lv_LV">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1a26">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oxanium:wght@700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oxanium:wght@700&family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#main">Uz saturu</a>
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Arcadium – uz sākumu"><img src="assets/logo-white.png" alt="Arcadium" width="127" height="30"></a>
@@ -36,20 +38,21 @@
     </nav>
   </div>
 </header>
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
+<div class="ticker">
+  <button class="ticker-toggle" type="button" aria-pressed="false" aria-label="Apturēt slīdošo tekstu">II</button>
+  <div class="ticker-track" aria-hidden="true">
     <span>INSERT COIN</span><span>ARKĀDES</span><span>RETRO KONSOLES</span><span>VR</span><span>SACĪKŠU SIMULATORI</span><span>LAN PARTY</span><span>KONSOĻU REMONTS</span><span>HAKATONI</span><span>VENTSPILS</span>
     <span>INSERT COIN</span><span>ARKĀDES</span><span>RETRO KONSOLES</span><span>VR</span><span>SACĪKŠU SIMULATORI</span><span>LAN PARTY</span><span>KONSOĻU REMONTS</span><span>HAKATONI</span><span>VENTSPILS</span>
   </div>
 </div>
 
-<main>
+<main id="main">
 <section class="page-head">
   <div class="wrap">
     <div class="page-copy">
     <span class="eyebrow">Pasākumi</span>
     <h1>Pirmais Arcadium vakars</h1>
-    <p class="lead">Vakars tiem, kam patīk retro tehnika, datori un spēles, un tiem, kas vienkārši grib pavadīt laiku neparastā atmosfērā. Tas ir arī mūsu pirmais tests. Jo vairāk cilvēku atnāks, jo ātrāk Ventspilī taps zāle.</p>
+    <p class="lead">Vakars tiem, kam patīk retro tehnika, datori un spēles, un tiem, kas vienkārši grib pavadīt laiku neparastā atmosfērā. Tas mums arī palīdzēs saprast, vai Ventspilij vajag šādu zāli.</p>
     </div>
   </div>
 </section>
@@ -61,11 +64,11 @@
         <div class="ticket"><small>ADMIT ONE</small><strong>DRĪZUMĀ</strong><small>SEKO LĪDZI</small></div>
       </div>
       <div class="event-body">
-        <h3>Arcadium Retro vakars</h3>
+        <h2>Arcadium Retro vakars</h2>
         <dl class="facts">
-          <dt>Kad</dt><dd>Drīzumā<span>Precīzu datumu pirmajiem paziņosim pieteiktajiem.</span></dd>
+          <dt>Kad</dt><dd>Drīzumā<span>Pieteiktie par datumu uzzinās pirmie.</span></dd>
           <dt>Kur</dt><dd>Vieta tiks paziņota<span>Paziņosim kopā ar datumu.</span></dd>
-          <dt>Kam</dt><dd>Studentiem, skolēniem, retro un datoru entuziastiem, ikvienam ziņkārīgajam</dd>
+          <dt>Kam</dt><dd>Studentiem, skolēniem, retro tehnikas un datoru entuziastiem, kā arī ikvienam zinātkārajam</dd>
           <dt>Ieeja</dt><dd>Tiks paziņota kopā ar datumu</dd>
         </dl>
         <div>
@@ -73,7 +76,7 @@
           <ul class="program">
             <li>Retro konsoles brīvai spēlēšanai</li>
             <li>Mini turnīrs</li>
-            <li>Atnes savu veco konsoli: apskatīsim un pastāstīsim, ko ar to var izdarīt</li>
+            <li>Paņem līdzi savu veco konsoli, un mēs pastāstīsim, ko ar to var darīt</li>
           </ul>
         </div>
         <p class="note">Programma var mainīties. Visas izmaiņas nosūtīsim pieteiktajiem.</p>
@@ -83,15 +86,15 @@
     <div class="signup" id="pieteikties">
       <div class="signup-intro rv">
         <span class="eyebrow">Pieteikšanās</span>
-        <h3>Piesakies un saki, ko gribi redzēt</h3>
-        <p class="lead">Pieteikšanās neko nemaksā un ne pie kā nesaista. Tā mums palīdz saprast, cik cilvēkus gaidīt un kas Ventspilij interesē visvairāk. Tavas atbildes ietekmēs, ko ieliksim nākotnes zālē.</p>
+        <h2>Piesakies un saki, ko gribi redzēt</h2>
+        <p class="lead">Pieteikšanās ir bez maksas un tevi ne pie kā nesaista. Tā palīdz mums saprast, cik cilvēku varētu ierasties un kas viņus interesē visvairāk. Tavas atbildes palīdzēs izlemt, kas būs nākotnes zālē.</p>
       </div>
       <form class="card rv" id="signupForm" name="pieteikums" method="POST" action="/pasakumi.html#pieteikties" data-netlify="true" netlify-honeypot="bot-field" novalidate>
         <input type="hidden" name="form-name" value="pieteikums">
         <div id="formFields" style="display:grid;gap:16px">
           <div class="row2">
             <label class="f" for="fName">Vārds<input type="text" id="fName" name="vards" autocomplete="given-name" required></label>
-            <label class="f" for="fEmail">E-pasts<input type="email" id="fEmail" name="epasts" autocomplete="email" required></label>
+            <label class="f" for="fEmail">E-pasts<input type="email" id="fEmail" name="epasts" autocomplete="email" spellcheck="false" required></label>
           </div>
           <label class="f" for="fWho">Es esmu
             <select id="fWho" name="kas">
@@ -110,10 +113,10 @@
               <label class="chip"><input type="checkbox" id="i7" name="intereses" value="Spēļu veidošana / hakatoni"><span>Spēļu veidošana</span></label>
             </div>
           </fieldset>
-          <label class="f" for="fNote">Ko atnestu vai ko gribētu redzēt? <span style="font-weight:400;color:var(--muted)">(nav obligāti)</span>
+          <label class="f" for="fNote"><span>Ko atnestu vai ko gribētu redzēt? <small class="opt">(nav obligāti)</small></span>
             <textarea id="fNote" name="komentars" placeholder="Piem., man ir PS2 ar 20 spēlēm, varu atnest."></textarea>
           </label>
-          <label class="consent" for="fConsent"><input type="checkbox" id="fConsent" name="piekrisana" required> Piekrītu, ka Arcadium sazinās ar mani par šo pasākumu. Pieteikumus glabā mūsu mājaslapas hostings Netlify, citiem datus nenododam.</label>
+          <label class="consent" for="fConsent"><input type="checkbox" id="fConsent" name="piekrisana" required> Piekrītu, ka Arcadium sazinās ar mani par šo pasākumu. Pieteikuma datus glabā mūsu vietnes mitināšanas pakalpojums Netlify, citiem tos nenododam.</label>
           <label class="hp" aria-hidden="true">Neaizpildi šo lauku<input type="text" id="fHp" name="bot-field" tabindex="-1" autocomplete="off"></label>
           <p class="err" id="formErr" role="alert"></p>
           <button class="btn" type="submit" style="justify-self:start">Pieteikties</button>
@@ -131,17 +134,17 @@
     <div class="sec-head rv">
       <span class="eyebrow">Pasākumu formāti</span>
       <h2>Ko rīkosim <em>pēc pirmā vakara</em></h2>
-      <p class="lead">Gribi kādu no šiem savā skolā, augstskolā vai uzņēmumā? Uzraksti mums.</p>
+      <p class="lead">Gribi, lai kādu no šiem rīkojam tavā skolā, augstskolā vai uzņēmumā? Uzraksti mums.</p>
     </div>
     <div class="fmt rv">
       <article><span class="when">VAKARS</span><h3>Retro LAN party</h3><p>Datori un konsoles vienā tīklā, klasiskās spēles un uzkodas.</p></article>
-      <article><span class="when">NEDĒĻAS NOGALE</span><h3>Gaming hackfest</h3><p>Komandas ar MI rīkiem divās dienās uztaisa savu spēli.</p></article>
+      <article><span class="when">NEDĒĻAS NOGALE</span><h3>Gaming hackfest</h3><p>Divās dienās komandas ar MI rīku palīdzību izveido savu spēli.</p></article>
       <article><span class="when">1 DIENA</span><h3>Turnīri</h3><p>Sacensības arkādēs, simulatoros un retro spēlēs ar rekordu tabulu.</p></article>
-      <article><span class="when">PĒC PIEPRASĪJUMA</span><h3>Uzņēmumiem</h3><p>Komandas saliedēšana ar mūsu tehniku jūsu telpās vai partneru telpās.</p></article>
+      <article><span class="when">PĒC PIEPRASĪJUMA</span><h3>Uzņēmumiem</h3><p>Komandas saliedēšanas vakars ar mūsu tehniku uzņēmuma vai partneru telpās.</p></article>
     </div>
   </div>
 </section></main>
-<section class="contact" id="kontakti">
+<section class="contact" id="kontakti" aria-label="Kontakti">
   <div class="wrap">
     <div class="contact-grid">
       <div class="rv" style="display:grid;gap:16px;align-content:start">

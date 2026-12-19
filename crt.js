@@ -14,14 +14,6 @@
   const SHIP=['...11...','..1111..','.111111.','11211211','11111111'];
   const PAL={'1':C.teal,'2':C.coin,'3':C.fg};
 
-  function avatar(seed){ /* same seeded symmetric pattern as the team cards */
-    let h=0; for(const ch of seed)h=(h*31+ch.charCodeAt(0))>>>0;
-    const rnd=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)/4294967296};
-    const cols=[C.teal,C.fg,C.deep], px=[];
-    for(let y=1;y<11;y++)for(let x=1;x<6;x++)if(rnd()>.5){const c=cols[(rnd()*3)|0];px.push([x,y,c],[11-x,y,c])}
-    return px;
-  }
-
   function make(cv){
     const g=cv.getContext('2d'); let u=1, W=0, H=0;
     const fit=()=>{const d=Math.min(devicePixelRatio||1,2); /* layout size: ignores the switch-on transform */
@@ -63,53 +55,6 @@
         k.text('ARCADIUM',8,10,8,C.teal,'left');
         k.text(String(score).padStart(5,'0'),GW-8,10,8,C.fg,'right');
         if((t/600|0)%2===0) k.text(caps[(t/4800|0)%caps.length],GW/2,GH-8,6.5,C.coin);
-      };
-    },
-    /* Pasākumi: a row of invaders dancing to an unheard beat */
-    party(k){
-      return t=>{
-        k.sky();
-        const beat=(t/300|0);
-        for(let i=0;i<6;i++){const hop=(beat+i)%2?0:3; k.spr(INV[(beat+i)%2],24+i*26,70-hop,i%2?C.teal:C.fg)}
-        k.px(14,82,GW-28,1,C.deep);
-        for(let i=0;i<8;i++) if((beat+i)%3===0) k.px(20+i*22,96+((beat*7+i*5)%18),2,2,[C.teal,C.coin,C.fg][i%3]);
-        k.text('RETRO VAKARS',GW/2,34,13,C.fg);
-        if(beat%4<3) k.text('DATUMS DRĪZUMĀ',GW/2,124,7,C.coin);
-      };
-    },
-    /* Piedāvājums: what is planned, one item at a time */
-    menu(k){
-      const items=['ARKĀDES','RETRO KONSOLES','VR','SACĪKŠU SIMULATORI','LAN PARTY','KONSOĻU REMONTS','SPĒĻU HAKATONI'];
-      return t=>{
-        k.sky();
-        const n=items.length, step=1700, i=(t/step|0)%n, p=(t%step)/step;
-        k.text('PLĀNOTS',GW/2,22,7,C.teal);
-        for(let j=-1;j<=1;j++){
-          const idx=(i+j+n)%n, y=76+j*26-(p>.85?(p-.85)/.15*26:0);
-          const on=j===0&&p<=.85;
-          if(on){k.px(20,y-9,GW-40,18,'#0c2232');k.text('▶',30,y,8,C.coin)}
-          k.text(items[idx],GW/2,y,on?11:8,on?C.fg:C.dim);
-        }
-        k.px(20,118,GW-40,1,C.deep);
-        for(let d=0;d<n;d++)k.px(GW/2-n*4+d*8+2,126,4,4,d===i?C.teal:C.dim);
-      };
-    },
-    /* Par mums: player select */
-    players(k){
-      const p1=avatar('EE'), p2=avatar('JD');
-      const draw=(av,x,y,s)=>{for(const [ax,ay,c] of av)k.px(x+ax*s,y+ay*s,s,s,c)};
-      return t=>{
-        k.sky();
-        const sel=(t/1600|0)%2;
-        k.text('IZVĒLIES SPĒLĒTĀJU',GW/2,18,7.5,C.fg);
-        [[p1,'P1 ENDIJS',30],[p2,'P2 JĀNIS',114]].forEach(([av,name,x],i)=>{
-          const on=sel===i;
-          k.px(x-4,34,56,56,on?'#0c2232':C.bg);
-          if(on&&(t/250|0)%2===0){k.px(x-4,34,56,1,C.coin);k.px(x-4,89,56,1,C.coin);k.px(x-4,34,1,56,C.coin);k.px(x+51,34,1,56,C.coin)}
-          draw(av,x,38,4);
-          k.text(name,x+24,102,7,on?C.coin:C.dim);
-        });
-        k.text('2 SPĒLĒTĀJI, 1 MISIJA',GW/2,128,6.5,C.teal);
       };
     }
   };

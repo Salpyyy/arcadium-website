@@ -1,20 +1,23 @@
 
 (function(){
   document.documentElement.classList.add('js');
-  /* Each new page opens at the very top (unless a #section was requested) */
-  try{history.scrollRestoration='manual'}catch(e){}
-  const toTop=()=>{if(!location.hash)window.scrollTo({top:0,left:0,behavior:'instant'})};
-  toTop(); addEventListener('load',toTop); addEventListener('pageshow',toTop);
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
   /* Header + mobile nav */
   const top=$('#top'), nav=$('#nav'), mb=$('#menuBtn');
   addEventListener('scroll',()=>top.classList.toggle('scrolled',scrollY>8),{passive:true});
-  mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
-  nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+  const setMenu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Aizvērt':'Izvēlne'};
+  mb.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);mb.focus()}});
+  document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.target.closest('#nav,#menuBtn'))setMenu(false)});
+
+  /* Ticker pause */
+  const tk=$('.ticker'), tt=$('.ticker-toggle');
+  if(tk&&tt)tt.addEventListener('click',()=>{const p=tk.classList.toggle('paused');tt.setAttribute('aria-pressed',p);tt.setAttribute('aria-label',p?'Turpināt slīdošo tekstu':'Apturēt slīdošo tekstu');tt.textContent=p?'▶':'II'});
   if('IntersectionObserver' in window){
     /* Reveal: only elements below the fold get a pre-state */
-    const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.remove('pre');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -4% 0px'});
     $$('.rv').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');ro.observe(el)}});
   }
 
@@ -27,7 +30,7 @@
   /* Tabs */
   const tabs=$$('[role=tab]');
   function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
-  tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')sel(tabs[(i+1)%tabs.length]);if(e.key==='ArrowLeft')sel(tabs[(i+tabs.length-1)%tabs.length])})});
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{const n=tabs.length,k={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(k!==undefined){e.preventDefault();sel(tabs[k])}})});
 
   /* Copy buttons */
   $$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
@@ -45,9 +48,9 @@
   form.addEventListener('submit',async e=>{
     e.preventDefault(); err.textContent='';
     const name=$('#fName').value.trim(), mail=$('#fEmail').value.trim();
-    if(!name){err.textContent='Ieraksti savu vārdu.';$('#fName').focus();return}
+    if(!name){err.textContent='Ievadi savu vārdu.';$('#fName').focus();return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err.textContent='Pārbaudi e-pasta adresi, piemēram, vards@gmail.com.';$('#fEmail').focus();return}
-    if(!$('#fConsent').checked){err.textContent='Atzīmē piekrišanu, lai mēs varētu tev atrakstīt.';return}
+    if(!$('#fConsent').checked){err.textContent='Atzīmē piekrišanu, lai varam ar tevi sazināties.';$('#fConsent').focus();return}
     const data=new URLSearchParams({
       'form-name':'pieteikums', 'bot-field':$('#fHp').value,
       vards:name, epasts:mail, kas:$('#fWho').value,
@@ -56,7 +59,7 @@
     });
     submitBtn.disabled=true; submitBtn.textContent='Sūta…';
     try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()});if(!r.ok)throw 0}
-    catch(_){err.textContent='Neizdevās nosūtīt. Pamēģini vēlreiz vai raksti uz info@arcadium.lv.';return}
+    catch(_){err.textContent='Neizdevās nosūtīt pieteikumu. Mēģini vēlreiz vai raksti uz info@arcadium.lv.';return}
     finally{submitBtn.disabled=false; submitBtn.textContent=submitText}
   $('#doneName').textContent=name; $('#doneMail').textContent=mail;
     $('#formFields').hidden=true; $('#formDone').hidden=false;
