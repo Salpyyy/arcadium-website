@@ -33,6 +33,9 @@ python3 -m http.server 8000
 
 ## Publicēšana
 
+**Tiešsaistē:** https://www.arcadium.lv (Netlify projekts `arcadium-lv`; arcadium.lv pāradresē uz www). DNS pie NIC.lv: `A @ 75.2.60.5`, `CNAME www arcadium-lv.netlify.app.`
+
+
 - **GitHub Pages:** Settings → Pages → Deploy from branch `main`, mape `/ (root)`. Lai lietotu arcadium.lv, pievieno pielāgoto domēnu un domēna DNS iestatījumos norādi GitHub Pages ierakstus.
 - **Netlify:** Add new site → Import from Git → šī repozitorija. Build command tukšs, publish directory `/`.
 - **Reģistratora hostings:** augšupielādē visu (izņemot `README.md`) mapē `public_html/`.
