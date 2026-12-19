@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oxanium:wght@700&family=Space+Mono:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oxanium:wght@700&family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="aero.css">
 </head>
@@ -39,8 +39,10 @@
 <main id="main">
 <section class="aero" aria-labelledby="aeroTitle">
   <div class="aero-sky" aria-hidden="true">
+    <svg class="cloud c1" viewBox="0 0 200 80"><path d="M30 70a22 22 0 0 1 4-43 30 30 0 0 1 56-10 26 26 0 0 1 44 8 24 24 0 0 1 36 45z"/></svg><svg class="cloud c2" viewBox="0 0 200 80"><path d="M30 70a22 22 0 0 1 4-43 30 30 0 0 1 56-10 26 26 0 0 1 44 8 24 24 0 0 1 36 45z"/></svg><svg class="cloud c3" viewBox="0 0 200 80"><path d="M30 70a22 22 0 0 1 4-43 30 30 0 0 1 56-10 26 26 0 0 1 44 8 24 24 0 0 1 36 45z"/></svg>
     <span class="bub b1"></span><span class="bub b2"></span><span class="bub b3"></span><span class="bub b4"></span><span class="bub b5"></span><span class="bub b6"></span>
   </div>
+  <div class="aero-hill" aria-hidden="true"><span class="hill h-back"></span><span class="hill h-front"></span></div>
   <div class="wrap">
     <div class="xp-window">
       <div class="xp-title">
@@ -48,70 +50,87 @@
         <h1 id="aeroTitle">Arcadium tehnikas blogs</h1>
         <span class="xp-ctl" aria-hidden="true"><i class="min"></i><i class="max"></i><i class="close"></i></span>
       </div>
-      <div class="xp-menu" aria-hidden="true"><span>Fails</span><span>Rediģēt</span><span>Skats</span><span>Izlase</span><span>Palīdzība</span></div>
+      <div class="xp-menu" aria-hidden="true"><span><u>F</u>ails</span><span><u>R</u>ediģēt</span><span><u>S</u>kats</span><span><u>I</u>zlase</span><span><u>P</u>alīdzība</span></div>
+      <div class="xp-address" aria-hidden="true"><b>Adrese</b><span class="addr"><i class="addr-ico"></i><span id="addrPath">arcadium.lv/blogs</span></span></div>
       <div class="xp-body">
-        <aside class="xp-pane">
+        <aside class="xp-pane" aria-label="Blogu tēmas">
           <div class="pane-box">
-            <h3>Tēmas</h3>
+            <h2>Tēmas</h2>
             <ul class="pane-links">
-              <li><button type="button" data-cat="all" aria-pressed="true"><span class="orb o-white" aria-hidden="true"></span>Visi ieraksti</button></li>
-              <li><button type="button" data-cat="remonts" aria-pressed="false"><span class="orb o-green" aria-hidden="true"></span>Remonts</button></li>
-              <li><button type="button" data-cat="kolekcija" aria-pressed="false"><span class="orb o-blue" aria-hidden="true"></span>Kolekcija</button></li>
-              <li><button type="button" data-cat="lan" aria-pressed="false"><span class="orb o-orange" aria-hidden="true"></span>LAN un tīkli</button></li>
-              <li><button type="button" data-cat="mi" aria-pressed="false"><span class="orb o-violet" aria-hidden="true"></span>Spēļu veidošana ar MI</button></li>
+                <li><button type="button" data-cat="all" aria-pressed="true"><span class="orb o-white" aria-hidden="true"></span>Visi ieraksti</button></li>
+                <li><button type="button" data-cat="remonts" aria-pressed="false"><span class="orb o-green" aria-hidden="true"></span>Remonts</button></li>
+                <li><button type="button" data-cat="kolekcija" aria-pressed="false"><span class="orb o-blue" aria-hidden="true"></span>Kolekcija</button></li>
+                <li><button type="button" data-cat="lan" aria-pressed="false"><span class="orb o-orange" aria-hidden="true"></span>LAN un tīkli</button></li>
+                <li><button type="button" data-cat="mi" aria-pressed="false"><span class="orb o-violet" aria-hidden="true"></span>Spēļu veidošana ar MI</button></li>
+            </ul>
+          </div>
+          <div class="pane-box places">
+            <h2>Citas vietas</h2>
+            <ul class="pane-places">
+              <li><a href="index.html">Sākums</a></li>
+              <li><a href="pasakumi.html">Pasākumi</a></li>
+              <li><a href="par-mums.html">Par mums</a></li>
             </ul>
           </div>
           <div class="pane-box">
-            <h3>Par šo blogu</h3>
+            <h2>Par šo blogu</h2>
             <p>Jānis un Endijs raksta par vecu tehniku: ko salabojām, ko atradām un ko iemācījāmies.</p>
           </div>
         </aside>
         <div class="xp-content">
-          <div class="xp-address" aria-hidden="true"><b>Adrese</b><span>arcadium.lv/blogs</span></div>
+          <h2 class="group-h">Tēmu idejas <small>raksti vēl top</small></h2>
           <div class="posts">
-            <article class="post" data-cat="remonts">
-              <div class="post-ico"><span class="orb big o-green" aria-hidden="true"></span></div>
-              <div>
-                <span class="post-tag">Remonts</span><span class="post-draft">Melnraksts</span>
-                <h3>Kā iztīrīt kārtridža kontaktus, nesabojājot tos</h3>
-                <p>Izopropilspirts, vates kociņš un pacietība. Un ko darīt, ja spēle tik un tā neielādējas?</p>
-                <span class="soon-pill">Raksts drīzumā</span>
-              </div>
-            </article>
-            <article class="post" data-cat="kolekcija">
-              <div class="post-ico"><span class="orb big o-blue" aria-hidden="true"></span></div>
-              <div>
-                <span class="post-tag">Kolekcija</span><span class="post-draft">Melnraksts</span>
-                <h3>Vairāk nekā 30 datoru: Jāņa kolekcija</h3>
-                <p>No kurienes tie nāk, kuri vēl strādā un kuru viņš nekad neatdos.</p>
-                <span class="soon-pill">Raksts drīzumā</span>
-              </div>
-            </article>
-            <article class="post" data-cat="lan">
-              <div class="post-ico"><span class="orb big o-orange" aria-hidden="true"></span></div>
-              <div>
-                <span class="post-tag">LAN un tīkli</span><span class="post-draft">Melnraksts</span>
-                <h3>Kā savienot piecus vecus datorus vienā LAN pasākumā</h3>
-                <p>Komutators, kabeļi un spēles, kas vēl strādā tīklā bez interneta.</p>
-                <span class="soon-pill">Raksts drīzumā</span>
-              </div>
-            </article>
-            <article class="post" data-cat="mi">
-              <div class="post-ico"><span class="orb big o-violet" aria-hidden="true"></span></div>
-              <div>
-                <span class="post-tag">Spēļu veidošana</span><span class="post-draft">Melnraksts</span>
-                <h3>Pirmā spēle vienā vakarā ar MI rīkiem</h3>
-                <p>Ko mēģinājām, kas izdevās un kas jāņem vērā, rīkojot hakatonu.</p>
-                <span class="soon-pill">Raksts drīzumā</span>
-              </div>
-            </article>
+              <article class="post" data-cat="remonts">
+                <span class="orb big o-green" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M14.5 4.5a4 4 0 0 0-5 5L4 15l3 3 5.5-5.5a4 4 0 0 0 5-5L15 10l-2.5-.5L12 7z"/></svg></span>
+                <div class="post-body">
+                  <p class="post-meta"><span class="post-tag t-green">Remonts</span><span class="post-draft">Melnraksts</span></p>
+                  <h3>Kā iztīrīt kārtridža kontaktus, nesabojājot tos</h3>
+                  <p>Izopropilspirts, vates kociņš un pacietība. Un ko darīt, ja spēle tik un tā neielādējas?</p>
+                  <span class="soon-pill"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>Raksts drīzumā</span>
+                </div>
+              </article>
+              <article class="post" data-cat="kolekcija">
+                <span class="orb big o-blue" aria-hidden="true"><svg viewBox="0 0 22 22"><rect x="3" y="4" width="16" height="11" rx="1.5"/><path d="M8 19h6M11 15v4"/></svg></span>
+                <div class="post-body">
+                  <p class="post-meta"><span class="post-tag t-blue">Kolekcija</span><span class="post-draft">Melnraksts</span></p>
+                  <h3>Vairāk nekā 30 datoru: Jāņa kolekcija</h3>
+                  <p>No kurienes tie nāk, kuri vēl strādā un kuru viņš nekad neatdos.</p>
+                  <span class="soon-pill"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>Raksts drīzumā</span>
+                </div>
+              </article>
+              <article class="post" data-cat="lan">
+                <span class="orb big o-orange" aria-hidden="true"><svg viewBox="0 0 22 22"><rect x="8" y="2.5" width="6" height="5" rx="1"/><rect x="2.5" y="15" width="6" height="5" rx="1"/><rect x="13.5" y="15" width="6" height="5" rx="1"/><path d="M11 7.5V11M5.5 15v-4h11v4"/></svg></span>
+                <div class="post-body">
+                  <p class="post-meta"><span class="post-tag t-orange">LAN un tīkli</span><span class="post-draft">Melnraksts</span></p>
+                  <h3>Kā savienot piecus vecus datorus vienā LAN pasākumā</h3>
+                  <p>Komutators, kabeļi un spēles, kas vēl strādā tīklā bez interneta.</p>
+                  <span class="soon-pill"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>Raksts drīzumā</span>
+                </div>
+              </article>
+              <article class="post" data-cat="mi">
+                <span class="orb big o-violet" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M11 2.5l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span>
+                <div class="post-body">
+                  <p class="post-meta"><span class="post-tag t-violet">Spēļu veidošana</span><span class="post-draft">Melnraksts</span></p>
+                  <h3>Pirmā spēle vienā vakarā ar MI rīkiem</h3>
+                  <p>Ko mēģinājām, kas izdevās un kas jāņem vērā, rīkojot hakatonu.</p>
+                  <span class="soon-pill"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>Raksts drīzumā</span>
+                </div>
+              </article>
           </div>
         </div>
       </div>
-      <div class="xp-status"><span id="postCount" aria-live="polite" aria-atomic="true">4 ieraksti</span><a href="index.html">Atpakaļ uz arcadium.lv</a></div>
+      <div class="xp-status">
+        <span class="st-cell" id="postCount" aria-live="polite" aria-atomic="true">4 ieraksti</span>
+        <span class="st-cell st-wide">Visi ieraksti ir melnraksti</span>
+        <span class="st-cell st-zone" aria-hidden="true"><i class="globe"></i>Internets</span>
+      </div>
     </div>
   </div>
-  <div class="aero-hill" aria-hidden="true"></div>
+  <div class="xp-taskbar">
+    <a class="xp-start" href="index.html"><span class="flag" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Atpakaļ uz arcadium.lv</a>
+    <span class="xp-task" aria-hidden="true"><span class="xp-title-icon"></span>Arcadium tehnikas blogs</span>
+    <span class="xp-tray" aria-hidden="true">LV</span>
+  </div>
 </section>
 </main>
 <footer class="foot">
@@ -124,12 +143,13 @@
 <script>
 /* Blog topics filter the posts in place, so the page never jumps */
 (function(){
-  const btns=[...document.querySelectorAll('.pane-links button')], posts=[...document.querySelectorAll('.post')], count=document.getElementById('postCount');
+  const btns=[...document.querySelectorAll('.pane-links button')], posts=[...document.querySelectorAll('.post')], count=document.getElementById('postCount'), addr=document.getElementById('addrPath');
   btns.forEach(b=>b.addEventListener('click',()=>{
     const c=b.dataset.cat; let n=0;
     btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
     posts.forEach(p=>{const on=c==='all'||p.dataset.cat===c;p.hidden=!on;if(on)n++});
     count.textContent=n+(n===1?' ieraksts':' ieraksti');
+    addr.textContent='arcadium.lv/blogs'+(c==='all'?'':'/'+c);
   }));
 })();
 </script>
