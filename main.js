@@ -45,26 +45,50 @@
   const form=$('#signupForm'), err=$('#formErr');
   if(form){
   const submitBtn=form.querySelector('button[type=submit]'), submitText=submitBtn.textContent;
+  const nameIn=$('#fName'), mailIn=$('#fEmail'), consentIn=$('#fConsent');
+  const MAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  /* Each check returns an error message, or '' when the field is fine. */
+  const checks=[
+    [nameIn,()=>nameIn.value.trim()?'':'Ieraksti savu vārdu.'],
+    [mailIn,()=>{const v=mailIn.value.trim();return !v?'Ieraksti e-pastu, uz kuru sūtīt datumu.':MAIL_RE.test(v)?'':'Pārbaudi e-pasta adresi, piemēram, vards@gmail.com.'}],
+    [consentIn,()=>consentIn.checked?'':'Atzīmē piekrišanu, lai varam tev atsūtīt datumu.']
+  ];
+  const showError=(input,msg)=>{
+    const box=$('#'+input.id+'Err');
+    box.textContent=msg; box.hidden=!msg;
+    if(msg){input.setAttribute('aria-invalid','true');input.setAttribute('aria-describedby',box.id)}
+    else{input.removeAttribute('aria-invalid');input.removeAttribute('aria-describedby')}
+  };
+  const validate=()=>{let first=null;for(const [input,check] of checks){const msg=check();showError(input,msg);if(msg&&!first)first=input}return first};
+  /* Errors clear as soon as the field is fixed; e-mail is also checked when the user leaves it. */
+  checks.forEach(([input,check])=>{
+    const recheck=()=>{if(input.getAttribute('aria-invalid')==='true')showError(input,check())};
+    input.addEventListener('input',recheck); input.addEventListener('change',recheck);
+  });
+  mailIn.addEventListener('blur',()=>{if(mailIn.value.trim())showError(mailIn,checks[1][1]())});
+  let sending=false;
+  const setSending=on=>{sending=on;submitBtn.disabled=on;form.setAttribute('aria-busy',on);submitBtn.textContent=on?'Sūta pieteikumu…':submitText};
   form.addEventListener('submit',async e=>{
-    e.preventDefault(); err.textContent='';
-    const name=$('#fName').value.trim(), mail=$('#fEmail').value.trim();
-    if(!name){err.textContent='Ievadi savu vārdu.';$('#fName').focus();return}
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err.textContent='Pārbaudi e-pasta adresi, piemēram, vards@gmail.com.';$('#fEmail').focus();return}
-    if(!$('#fConsent').checked){err.textContent='Atzīmē piekrišanu, lai varam ar tevi sazināties.';$('#fConsent').focus();return}
+    e.preventDefault();
+    if(sending)return;
+    err.textContent='';
+    const invalid=validate();
+    if(invalid){invalid.focus();return}
+    const name=nameIn.value.trim(), mail=mailIn.value.trim();
     const data=new URLSearchParams({
       'form-name':'pieteikums', 'bot-field':$('#fHp').value,
       vards:name, epasts:mail, kas:$('#fWho').value,
       intereses:$$('input[name=intereses]:checked').map(i=>i.value).join(', ')||'nav atzīmēts',
       komentars:$('#fNote').value.trim(), piekrisana:'jā'
     });
-    submitBtn.disabled=true; submitBtn.textContent='Sūta…';
+    setSending(true);
     try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()});if(!r.ok)throw 0}
-    catch(_){err.textContent='Neizdevās nosūtīt pieteikumu. Mēģini vēlreiz vai raksti uz info@arcadium.lv.';return}
-    finally{submitBtn.disabled=false; submitBtn.textContent=submitText}
-  $('#doneName').textContent=name; $('#doneMail').textContent=mail;
-    $('#formFields').hidden=true; $('#formDone').hidden=false;
+    catch(_){setSending(false);err.textContent='Pieteikumu neizdevās nosūtīt. Ierakstītais ir saglabāts formā: mēģini vēlreiz vai raksti uz info@arcadium.lv.';return}
+    setSending(false);
+    $('#doneName').textContent=name; $('#doneMail').textContent=mail;
+    $('#formFields').hidden=true; $('#formDone').hidden=false; $('#doneTitle').focus();
   });
-  $('#againBtn').addEventListener('click',()=>{form.reset();$('#formFields').hidden=false;$('#formDone').hidden=true;$('#fName').focus()});
+  $('#againBtn').addEventListener('click',()=>{form.reset();checks.forEach(([input])=>showError(input,''));err.textContent='';$('#formFields').hidden=false;$('#formDone').hidden=true;nameIn.focus()});
   }
 
   /* Pixel avatars: symmetric, seeded */
