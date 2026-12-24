@@ -14,7 +14,7 @@
 
   /* Ticker pause */
   const tk=$('.ticker'), tt=$('.ticker-toggle');
-  if(tk&&tt)tt.addEventListener('click',()=>{const p=tk.classList.toggle('paused');tt.setAttribute('aria-pressed',p);tt.setAttribute('aria-label',p?'Turpināt slīdošo tekstu':'Apturēt slīdošo tekstu');tt.textContent=p?'▶':'II'});
+  if(tk&&tt)tt.addEventListener('click',()=>{const p=tk.classList.toggle('paused');tt.setAttribute('aria-pressed',p);tt.setAttribute('aria-label',p?'Turpināt slīdošo tekstu':'Apturēt slīdošo tekstu')});
   if('IntersectionObserver' in window){
     /* Reveal: only elements below the fold get a pre-state */
     const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.remove('pre');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -4% 0px'});

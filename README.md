@@ -53,6 +53,7 @@ python3 -m http.server 8000
 
 ## Izmaiņas
 
+- **2026-12-24:** SEO: fonti no savas vietnes (`assets/fonts/`), strukturētie dati (WebSite, Organization, BreadcrumbList), jauni virsraksti un apraksti, ikonas, Search Console fails.
 - **2026-12-20:** Netlify Forms pieteikumi uz info@, CRT sākumekrāns, kompaktākas lapu galvas, kļūdas pie katra formas lauka, noskaņas foto paraksts, "Ko mēs meklējam" ar e-pasta saitēm, Aero bloga prototips XP stilā, pieejamības un teksta labojumi, vieglāki attēli.
 - **2026-12-19:** pievienots GitHub. Novecojušās norādes "novembris 2026" nomainītas uz "datums drīzumā"; izņemts neizmantotais `mascot.png` un priekšskatījuma meta tags.
 - **2026-11-01:** v1.1, 5 lapu versija.
