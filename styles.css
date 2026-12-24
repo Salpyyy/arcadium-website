@@ -256,10 +256,7 @@ legend{padding:0}
 .contact-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
 .contact-grid h3{font-family:var(--font-pixel);font-size:.75rem;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin-bottom:12px;font-weight:400}
 .copyline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--font-display);font-size:1rem}
-.copyline button{font-family:var(--font-pixel);font-size:.66rem;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:4px 8px;cursor:pointer}
 .copyline+.copyline{margin-top:8px}
-.copyline .who{font-family:var(--font-body);font-size:.82rem;color:var(--muted)}
-.copyline button:hover{color:var(--teal);border-color:var(--teal)}
 .foot{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 @media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
@@ -316,12 +313,11 @@ legend{padding:0}
 input[type=text],input[type=email],textarea,select{font-size:1rem;border-color:var(--border-ui)}
 input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--coin);outline-offset:2px}
 .btn{justify-content:center}
-.btn.ghost,.filters button,.copyline button,.menu-btn{border-color:var(--border-ui)}
+.btn.ghost,.filters button,.menu-btn{border-color:var(--border-ui)}
 .opt{font-weight:400;color:var(--muted)}
 .consent input{width:20px;height:20px;flex:none;margin-top:2px}
 a,button,label{touch-action:manipulation}
 .menu-btn{min-height:44px;padding:10px 14px}
-.copyline button{min-height:44px;padding:6px 12px}
 .person .mail{padding-block:4px}
 .foot a{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px}
 .nav a.btn{color:var(--ink);font-weight:700}

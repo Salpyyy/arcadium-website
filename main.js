@@ -32,13 +32,6 @@
   function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
   tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{const n=tabs.length,k={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(k!==undefined){e.preventDefault();sel(tabs[k])}})});
 
-  /* Copy buttons */
-  $$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
-    const t=b.dataset.copy;
-    const ok=()=>{b.textContent='NOKOPĒTS';setTimeout(()=>b.textContent='KOPĒT',1600)};
-    if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,()=>selectText(b.previousElementSibling))}else selectText(b.previousElementSibling);
-  }));
-  function selectText(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
 
   /* Signup form → Netlify Forms.
      Netlify stores each sign-up (Forms tab of the arcadium-lv site) and e-mails it to info@arcadium.lv. */
